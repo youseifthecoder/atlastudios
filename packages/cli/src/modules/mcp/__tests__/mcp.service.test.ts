@@ -49,6 +49,7 @@ import { Telemetry } from '@/telemetry';
 import { WorkflowRunner } from '@/workflow-runner';
 import { WorkflowCreationService } from '@/workflows/workflow-creation.service';
 import { WorkflowFinderService } from '@/workflows/workflow-finder.service';
+import { WorkflowHistoryService } from '@/workflows/workflow-history/workflow-history.service';
 import { WorkflowPublishedDataService } from '@/workflows/workflow-published-data.service';
 import { WorkflowService } from '@/workflows/workflow.service';
 
@@ -100,6 +101,7 @@ describe('McpService', () => {
 			mockInstance(TagService),
 			mockInstance(LicenseState),
 			mockInstance(PostHogClient),
+			mockInstance(WorkflowHistoryService),
 			mockInstance(WorkflowsConfig),
 			mockInstance(WorkflowPublishedDataService),
 		);
@@ -146,6 +148,7 @@ describe('McpService', () => {
 				mockInstance(TagService),
 				mockInstance(LicenseState),
 				mockInstance(PostHogClient),
+				mockInstance(WorkflowHistoryService),
 				mockInstance(WorkflowsConfig),
 				mockInstance(WorkflowPublishedDataService),
 			);
@@ -345,6 +348,7 @@ describe('McpService', () => {
 				mockInstance(TagService),
 				mockInstance(LicenseState),
 				opts.postHogClient,
+				mockInstance(WorkflowHistoryService),
 				mockInstance(WorkflowsConfig),
 				mockInstance(WorkflowPublishedDataService),
 			);
@@ -452,6 +456,7 @@ describe('McpService', () => {
 				mockInstance(TagService),
 				mockInstance(LicenseState),
 				mockInstance(PostHogClient),
+				mockInstance(WorkflowHistoryService),
 				mockInstance(WorkflowsConfig),
 				mockInstance(WorkflowPublishedDataService),
 			);
@@ -500,6 +505,7 @@ describe('McpService', () => {
 				mockInstance(TagService),
 				mockInstance(LicenseState),
 				mockInstance(PostHogClient),
+				mockInstance(WorkflowHistoryService),
 				mockInstance(WorkflowsConfig),
 				mockInstance(WorkflowPublishedDataService),
 			);
@@ -572,6 +578,7 @@ describe('McpService', () => {
 					mockInstance(TagService),
 					mockInstance(LicenseState),
 					postHogClient,
+					mockInstance(WorkflowHistoryService),
 					mockInstance(WorkflowsConfig),
 					mockInstance(WorkflowPublishedDataService),
 				);
