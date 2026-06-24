@@ -125,6 +125,36 @@ export const useSourceControlStore = defineStore('sourceControl', () => {
 		return await vcApi.getRemoteWorkflow(rootStore.restApiContext, workflowId);
 	};
 
+	const getReviews = async () => {
+		return await vcApi.getReviews(rootStore.restApiContext);
+	};
+
+	const getReview = async (prNumber: number) => {
+		return await vcApi.getReview(rootStore.restApiContext, prNumber);
+	};
+
+	const getReviewComments = async (prNumber: number, filePath?: string) => {
+		return await vcApi.getReviewComments(rootStore.restApiContext, prNumber, filePath);
+	};
+
+	const createReviewComment = async (
+		prNumber: number,
+		payload: Parameters<typeof vcApi.createReviewComment>[2],
+	) => {
+		return await vcApi.createReviewComment(rootStore.restApiContext, prNumber, payload);
+	};
+
+	const deleteReviewComment = async (prNumber: number, commentId: number) => {
+		return await vcApi.deleteReviewComment(rootStore.restApiContext, prNumber, commentId);
+	};
+
+	const submitReview = async (
+		prNumber: number,
+		payload: Parameters<typeof vcApi.submitReview>[2],
+	) => {
+		return await vcApi.submitReview(rootStore.restApiContext, prNumber, payload);
+	};
+
 	return {
 		isEnterpriseSourceControlEnabled,
 		state,
@@ -141,6 +171,12 @@ export const useSourceControlStore = defineStore('sourceControl', () => {
 		getStatus,
 		getAggregatedStatus,
 		getRemoteWorkflow,
+		getReviews,
+		getReview,
+		getReviewComments,
+		createReviewComment,
+		deleteReviewComment,
+		submitReview,
 		sshKeyTypesWithLabel,
 	};
 });
